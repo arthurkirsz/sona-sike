@@ -17,7 +17,7 @@ const body: Record<Lang, ReactNode> = {
       <h1>À propos</h1>
       <p className="lead">sona sike veut dire « le savoir en cercle » : ce qu’on apprend, et qui revient.</p>
       <h2>Le toki pona</h2>
-      <p>Sonja Lang a créé cette langue et l’a présentée en 2001. Son nom veut dire « le parler bon », ou « simple ». Elle a commencé avec environ 120 mots, décrits dans le livre <i>Toki Pona : la langue du bien</i>. Une communauté mondiale la parle, l’écrit, la chante et la fait évoluer.</p>
+      <p>Sonja Lang a créé cette langue et l’a présentée en 2001. Son nom veut dire « le parler bon », ou « simple ». Son premier livre, <i>Toki Pona : la langue du bien</i>, paru en anglais en 2014, décrit environ 120 mots. Une communauté mondiale la parle, l’écrit, la chante et la fait évoluer.</p>
       <p>Avec si peu de mots, on ne traduit pas : on se demande ce qu’on veut vraiment dire. Un café peut être une eau noire, une eau forte ou une eau du matin. C’est l’intérêt de la langue, et la raison pour laquelle les traductions de cette app sont des exemples, jamais la seule bonne réponse.</p>
       <h2>Quels mots, quelle grammaire</h2>
       <p>Les leçons couvrent les mots classés « essentiels » et « courants » par l’enquête d’usage de Linku. On trouve donc des mots absents du premier livre, comme leko ou soko. Les personnes qui parlent toki pona ne sont pas toujours d’accord entre elles, et les leçons suivent l’usage le plus répandu.</p>
@@ -46,7 +46,7 @@ const body: Record<Lang, ReactNode> = {
       <h1>About</h1>
       <p className="lead">sona sike means “knowledge in a circle”: what you learn, and what comes back.</p>
       <h2>Toki pona</h2>
-      <p>Sonja Lang created this language and introduced it in 2001. Its name means “the good way of speaking”, or “simple”. It began with about 120 words, described in the book <i>Toki Pona: The Language of Good</i>. A worldwide community speaks it, writes it, sings it and keeps it moving.</p>
+      <p>Sonja Lang created this language and introduced it in 2001. Its name means “the good way of speaking”, or “simple”. Her first book, <i>Toki Pona: The Language of Good</i> (2014), describes about 120 words. A worldwide community speaks it, writes it, sings it and keeps it evolving.</p>
       <p>With so few words, you don’t translate: you ask yourself what you really mean. Coffee can be dark water, strong water or morning water. That is the point of the language, and the reason the translations in this app are examples, never the only right answer.</p>
       <h2>Which words, which grammar</h2>
       <p>The lessons cover the words ranked “core” and “common” by Linku’s usage survey. So you will meet words missing from the first book, such as leko or soko. Speakers of toki pona don’t always agree with each other, and the lessons follow the most widespread usage.</p>

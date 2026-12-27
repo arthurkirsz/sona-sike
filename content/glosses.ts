@@ -10,7 +10,7 @@ const rows: Record<string, Row> = {
   alasa: ['chasser, chercher', 'hunt, search for', 'Un arc et sa flèche.', 'A bow and arrow.'],
   ale: ['tout, chaque, univers', 'all, every, universe', 'Le signe de l’infini.', 'The infinity sign.'],
   anpa: ['bas, dessous, humble', 'bottom, under, humble', 'Le point est sous la boîte.', 'The dot is below the box.'],
-  ante: ['différent, autre, changer', 'different, other, change', 'Deux flèches qui se tournent le dos.', 'Two arrowheads pointing opposite ways.'],
+  ante: ['différent, autre, changer', 'different, other, change', 'Deux lignes pliées qui s’écartent l’une de l’autre.', 'Two bent lines going separate ways.'],
   anu: ['ou', 'or', 'Un chemin qui se sépare en deux : l’un ou l’autre.', 'A path that forks: one or the other.'],
   awen: ['rester, continuer, garder', 'stay, keep, continue', 'Deux jambes bien plantées sur leurs pieds.', 'Two legs standing firmly on their feet.'],
   e: ['(introduit l’objet)', '(marks the object)', 'Deux pointes : comme li, mais un cran plus loin dans la phrase.', 'Two arrowheads: like li, one step further into the sentence.'],

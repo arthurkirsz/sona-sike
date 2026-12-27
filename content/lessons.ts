@@ -28,7 +28,7 @@ export const lessons: Lesson[] = [
           fr: 'Après mi (je) ou sina (tu), on pose directement ce qu’on veut dire. Aucun mot à conjuguer, aucun article.',
           en: 'After mi (I) or sina (you), just say the rest. Nothing to conjugate, no articles.',
         },
-        examples: [ex('mi pona', 'je vais bien', 'I’m good'), ex('sina suli', 'tu es immense', 'you are big')],
+        examples: [ex('mi pona', 'je vais bien', 'I’m good'), ex('sina suli', 'tu es de grande taille', 'you are big')],
       },
       {
         title: { fr: 'Un mot, une idée large', en: 'One word, one broad idea' },
@@ -44,9 +44,9 @@ export const lessons: Lesson[] = [
       s('sina pona', 'Tu es quelqu’un de bien.', 'You are a good person.'),
       s('mi moku', 'Je mange.', 'I’m eating.'),
       s('sina moku', 'Tu manges.', 'You’re eating.'),
-      s('sina suli', 'Tu es immense.', 'You are big.'),
-      s('mi lili', 'Je suis minuscule.', 'I am small.'),
-      s('sina lili', 'Tu es minuscule.', 'You are small.'),
+      s('sina suli', 'Tu es de grande taille.', 'You are big.'),
+      s('mi lili', 'Je suis de petite taille.', 'I am small.'),
+      s('sina lili', 'Tu es de petite taille.', 'You are small.'),
     ],
   },
   {
@@ -79,7 +79,7 @@ export const lessons: Lesson[] = [
       s('ona li suli', 'C’est grand.', 'It is big.'),
       s('ni li ike', 'Ça, c’est mauvais.', 'This is bad.'),
       s('ni li moku', 'Ceci est de la nourriture.', 'This is food.'),
-      s('ona li moku li lape', 'Elle mange et elle dort.', 'They eat and sleep.', { alts: ['ona li lape li moku'] }),
+      s('ona li moku li lape', 'Elle mange et elle dort.', 'She eats and sleeps.', { alts: ['ona li lape li moku'] }),
     ],
   },
   {
@@ -181,7 +181,7 @@ export const lessons: Lesson[] = [
       s('mi wile lape', 'Je veux dormir.', 'I want to sleep.'),
       s('sina moku ala moku?', 'Est-ce que tu manges ?', 'Are you eating?'),
       s('ni li seme?', 'Qu’est-ce que c’est ?', 'What is this?'),
-      s('sina wile moku e seme?', 'Que veux-tu manger ?', 'What do you want to eat?'),
+      s('sina wile moku e seme?', 'Que veux-tu manger ?', 'What do you want to eat?', { alts: ['sina wile e moku seme'] }),
       s('sina toki e seme?', 'Que dis-tu ?', 'What are you saying?'),
       s('jan seme li lape?', 'Qui dort ?', 'Who is sleeping?'),
       s('jan ala li pali', 'Personne ne travaille.', 'Nobody is working.'),
@@ -217,7 +217,7 @@ export const lessons: Lesson[] = [
       s('ni li pona tawa mi', 'Ça me plaît.', 'I like this.'),
       s('waso li lon tomo mi', 'Il y a un oiseau chez moi.', 'There is a bird in my house.'),
       s('sina tawa seme?', 'Où vas-tu ?', 'Where are you going?', { alts: ['sina tawa ma seme'] }),
-      s('mi toki kepeken toki pona', 'Je parle en toki pona.', 'I’m speaking in toki pona.'),
+      s('mi toki kepeken toki pona', 'Je parle en toki pona.', 'I’m speaking in toki pona.', { alts: ['mi toki pona'] }),
     ],
   },
   {
@@ -228,8 +228,8 @@ export const lessons: Lesson[] = [
       {
         title: { fr: 'Un verbe devant un autre', en: 'One verb before another' },
         body: {
-          fr: 'wile, ken, kama, awen, open et alasa se placent devant un autre verbe pour le nuancer. On enchaîne sans rien ajouter.',
-          en: 'wile, ken, kama, awen, open and alasa can stand before another verb to colour it. Nothing goes in between.',
+          fr: 'wile, ken, kama, awen et sona (« savoir faire ») se placent devant un autre verbe pour le nuancer, sans particule entre les deux. Beaucoup de gens emploient aussi open et alasa (« essayer de ») ainsi.',
+          en: 'wile, ken, kama, awen and sona (“know how to”) can stand before another verb to colour it, with no particle in between. Many people also use open and alasa (“try to”) this way.',
         },
         examples: [ex('mi ken toki', 'je peux parler', 'I can speak'), ex('ona li awen lape', 'il dort encore', 'he is still sleeping')],
       },
@@ -431,7 +431,7 @@ export const lessons: Lesson[] = [
           fr: 'Le toki pona n’emboîte pas une phrase dans une autre. On annonce avec e ni, puis on fait une seconde phrase complète.',
           en: 'Toki pona doesn’t put one sentence inside another. Announce it with e ni, then say a second full sentence.',
         },
-        examples: [ex('mi wile e ni: sina kama', 'je veux que tu viennes', 'I want you to come')],
+        examples: [ex('mi pilin e ni: sina pona', 'je pense que tu es quelqu’un de bien', 'I think that you are a good person'), ex('mi wile e ni: sina kama', 'je veux que tu viennes', 'I want you to come')],
       },
     ],
     sentences: [
@@ -440,16 +440,16 @@ export const lessons: Lesson[] = [
       s('luka mi li lili', 'Mes mains sont petites.', 'My hands are small.'),
       s('noka mi li pilin ike', 'J’ai mal à la jambe.', 'My leg hurts.'),
       s('sijelo ona li wawa', 'Son corps est robuste.', 'Her body is strong.'),
-      s('o open e uta sina', 'Ouvre la bouche.', 'Open your mouth.'),
+      s('o open e uta sina', 'Ouvre la bouche.', 'Open your mouth.', { alts: ['o open e uta'] }),
       s('soweli ni li wawa mute', 'Cet animal est très fort.', 'This animal is very strong.'),
-      s('mi pali kepeken luka mi', 'Je travaille de mes mains.', 'I work with my hands.'),
+      s('mi pali kepeken luka mi', 'Je travaille de mes mains.', 'I work with my hands.', { alts: ['mi pali kepeken luka'] }),
       s('mi wile e ni: sina kama', 'Je veux que tu viennes.', 'I want you to come.'),
       s('mi pilin e ni: ona li kama ala', 'Je pense qu’il ne viendra pas.', 'I think he isn’t coming.'),
     ],
   },
   {
     id: 'poka',
-    title: { fr: 'Dans l’espace', en: 'In space' },
+    title: { fr: 'Dans l’espace', en: 'Where things are' },
     words: ['sinpin', 'monsi', 'poka', 'insa', 'sewi', 'anpa'],
     notes: [
       {
@@ -518,7 +518,7 @@ export const lessons: Lesson[] = [
     words: ['kasi', 'kon', 'lete', 'seli', 'kiwen', 'ko'],
     notes: [
       {
-        title: { fr: 'Tout mot peut devenir un verbe', en: 'Any word can become a verb' },
+        title: { fr: 'Presque tout mot peut devenir un verbe', en: 'Almost any word can become a verb' },
         body: {
           fr: 'seli est la chaleur. Avec e, seli e moku, c’est donner de la chaleur à la nourriture : la cuire. Beaucoup de mots prennent ainsi le sens de « rendre comme ça ».',
           en: 'seli is heat. With e, seli e moku is giving heat to food: cooking it. Many words work this way, meaning “make it so”.',
@@ -557,10 +557,10 @@ export const lessons: Lesson[] = [
       {
         title: { fr: 'Classer les animaux', en: 'Sorting animals' },
         body: {
-          fr: 'Cinq mots se partagent le règne animal : soweli (mammifères), waso (oiseaux), kala (poissons), akesi (reptiles et amphibiens), pipi (petites bêtes). Tous leurs cris se disent mu.',
-          en: 'Five words share the animal kingdom: soweli (mammals), waso (birds), kala (fish), akesi (reptiles and amphibians), pipi (bugs). Every noise they make is mu.',
+          fr: 'Cinq mots se partagent le règne animal : soweli (animaux terrestres, surtout mammifères), waso (oiseaux), kala (poissons), akesi (reptiles et amphibiens), pipi (petites bêtes). Tous leurs cris se disent mu.',
+          en: 'Five words share the animal kingdom: soweli (land animals, mostly mammals), waso (birds), kala (fish), akesi (reptiles and amphibians), pipi (bugs). Every noise they make is mu.',
         },
-        examples: [ex('waso li mu', 'l’oiseau chante', 'the bird is singing'), ex('akesi telo', 'amphibien, animal d’eau', 'amphibian, water creature')],
+        examples: [ex('waso li mu', 'l’oiseau chante', 'the bird is singing'), ex('akesi telo', 'grenouille, amphibien', 'frog, amphibian')],
       },
       {
         title: { fr: 'kalama musi : la musique', en: 'kalama musi: music' },
@@ -589,7 +589,7 @@ export const lessons: Lesson[] = [
         title: { fr: 'La forme avant la fonction', en: 'Shape before function' },
         body: {
           fr: 'On nomme souvent un objet par sa forme : palisa s’il est long et dur, linja s’il est long et souple, supa s’il est plat, lipu s’il est plat et fin. On ajoute ensuite à quoi il sert.',
-          en: 'Objects are often named by shape: palisa if long and hard, linja if long and floppy, supa if flat, lipu if flat and thin. Then add what it is for.',
+          en: 'Objects are often named by shape: palisa if long and hard, linja if long and flexible, supa if flat, lipu if flat and thin. Then add what it is for.',
         },
         examples: [
           ex('supa lape', 'lit', 'bed'),
@@ -632,7 +632,7 @@ export const lessons: Lesson[] = [
     ],
     sentences: [
       s('pan ni li suwi', 'Ce pain est sucré.', 'This bread is sweet.'),
-      s('mi jo ala e mani', 'Je n’ai pas d’argent.', 'I have no money.'),
+      s('mi jo ala e mani', 'Je n’ai pas d’argent.', 'I have no money.', { alts: ['mi jo e mani ala'] }),
       s('mama sina li lon seme?', 'Où sont tes parents ?', 'Where are your parents?', { alts: ['mama sina li lon ma seme'] }),
       s('mama mi li pali e pan', 'Mon père fait du pain.', 'My father is making bread.'),
       s('mi wile e telo suwi', 'Je veux une boisson sucrée.', 'I want a sweet drink.'),
@@ -671,7 +671,7 @@ export const lessons: Lesson[] = [
       s('nasin ni li pona', 'Cette méthode est bonne.', 'This method is good.'),
       s('o weka e kiwen ni', 'Enlève cette pierre.', 'Remove this stone.'),
       s('ni li lipu mi nanpa tu', 'C’est mon deuxième livre.', 'This is my second book.'),
-      s('tomo esun li lon nasin ni', 'Le magasin est sur cette route.', 'The shop is on this road.'),
+      s('tomo esun li lon nasin ni', 'Le magasin est sur cette route.', 'The shop is on this road.', { alts: ['esun li lon nasin ni'] }),
     ],
   },
   {
@@ -688,7 +688,7 @@ export const lessons: Lesson[] = [
         examples: [ex('pakala a!', 'zut !', 'damn!'), ex('mi pakala e ilo', 'j’ai cassé la machine', 'I broke the machine')],
       },
       {
-        title: { fr: 'Des mots venus après le livre', en: 'Words from after the book' },
+        title: { fr: 'Des mots absents du premier livre', en: 'Words missing from the first book' },
         body: {
           fr: 'Le premier livre de Sonja Lang (2014) compte environ 120 mots. kipisi et leko n’y sont pas, mais la communauté les emploie. Certaines personnes s’en passent : kipisi peut se dire tu ou pakala selon le cas.',
           en: 'Sonja Lang’s first book (2014) has about 120 words. kipisi and leko are not in it, but the community uses them. Some people do without: kipisi can be tu or pakala depending on the case.',
