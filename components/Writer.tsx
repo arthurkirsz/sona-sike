@@ -22,7 +22,8 @@ export function NameMaker({ lang }: { lang: Lang }) {
     const styles = getComputedStyle(document.documentElement)
     const family = styles.getPropertyValue('--font-sitelen')
     const text = styles.getPropertyValue('--font-text')
-    await Promise.all([document.fonts.load(`200px ${family}`, glyph('jan')), document.fonts.load(`800 72px ${text}`)])
+    // La police de secours s'appuie sur Arial, absente de Linux et d'Android : son échec ne doit pas bloquer l'image.
+    await Promise.allSettled([document.fonts.load(`200px ${family}`, glyph('jan')), document.fonts.load(`800 72px ${text}`)])
     const line = glyph('jan') + cartoucheText(parts)
     const c = document.createElement('canvas')
     const g = c.getContext('2d')!
