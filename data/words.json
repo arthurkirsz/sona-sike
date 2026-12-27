@@ -1,0 +1,1843 @@
+[
+ {
+  "id": "a",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1900",
+  "origin": "onomatopoeia",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "kin"
+  ],
+  "audio": true
+ },
+ {
+  "id": "akesi",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1901",
+  "origin": "Dutch",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "ala",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1902",
+  "origin": "Georgian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "alasa",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1903",
+  "origin": "Acadian French",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "lukin"
+  ],
+  "audio": true
+ },
+ {
+  "id": "ale",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1904",
+  "origin": "Dutch",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "anpa",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1905",
+  "origin": "Acadian French",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "noka"
+  ],
+  "audio": true
+ },
+ {
+  "id": "ante",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1906",
+  "origin": "Dutch",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "sama"
+  ],
+  "audio": true
+ },
+ {
+  "id": "anu",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1907",
+  "origin": "Georgian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "awen",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1908",
+  "origin": "Dutch",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "e",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1909",
+  "origin": "a priori",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "en",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F190A",
+  "origin": "Dutch",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "epiku",
+  "book": "ku suli",
+  "usage": "uncommon",
+  "ucsur": "F1983",
+  "origin": "French",
+  "creators": [
+   "jan Jan",
+   "jan Peche"
+  ],
+  "see": [
+   "pona",
+   "wawa"
+  ],
+  "audio": true
+ },
+ {
+  "id": "esun",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F190B",
+  "origin": "Akan",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "mani",
+   "pana",
+   "jo"
+  ],
+  "audio": true
+ },
+ {
+  "id": "ijo",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F190C",
+  "origin": "Esperanto",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "ike",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F190D",
+  "origin": "Finnish",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "ilo",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F190E",
+  "origin": "Esperanto",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "insa",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F190F",
+  "origin": "Tok Pisin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "jaki",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1910",
+  "origin": "English",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "jan",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1911",
+  "origin": "Cantonese",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "jasima",
+  "book": "ku suli",
+  "usage": "uncommon",
+  "ucsur": "F197F",
+  "origin": "Turkish",
+  "creators": [
+   "jan Wesu",
+   "jan Maliku",
+   "jan Kisinja",
+   "jan inwin"
+  ],
+  "see": [
+   "tu",
+   "lukin"
+  ],
+  "audio": true
+ },
+ {
+  "id": "jelo",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1912",
+  "origin": "English",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "jo",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1913",
+  "origin": "Mandarin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "lon",
+   "poki",
+   "lanpan"
+  ],
+  "audio": true
+ },
+ {
+  "id": "kala",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1914",
+  "origin": "Finnish",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "kalama",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1915",
+  "origin": "Serbo-Croatian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "kama",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1916",
+  "origin": "Tok Pisin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "kasi",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1917",
+  "origin": "Finnish",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "ken",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1918",
+  "origin": "Tok Pisin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "kepeken",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1919",
+  "origin": "Dutch",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "kijetesantakalu",
+  "book": "ku suli",
+  "usage": "common",
+  "ucsur": "F1980",
+  "origin": "Finnish",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "kili",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F191A",
+  "origin": "Georgian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "kasi",
+   "moku",
+   "soko"
+  ],
+  "audio": true
+ },
+ {
+  "id": "kin",
+  "book": "ku suli",
+  "usage": "core",
+  "ucsur": "F1979",
+  "origin": "Finnish",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "a"
+  ],
+  "audio": true
+ },
+ {
+  "id": "kipisi",
+  "book": "ku suli",
+  "usage": "common",
+  "ucsur": "F197B",
+  "origin": "Inuktitut",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "tu",
+   "wan",
+   "pakala",
+   "mute"
+  ],
+  "audio": true
+ },
+ {
+  "id": "kiwen",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F191B",
+  "origin": "Finnish",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "ko",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F191C",
+  "origin": "Cantonese",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "kon",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F191D",
+  "origin": "Mandarin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "ku",
+  "book": "ku suli",
+  "usage": "uncommon",
+  "ucsur": "F1988",
+  "origin": "a priori",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "pu",
+   "su"
+  ],
+  "audio": true
+ },
+ {
+  "id": "kule",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F191E",
+  "origin": "Acadian French",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "kulupu",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F191F",
+  "origin": "Tongan",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "kute",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1920",
+  "origin": "Acadian French",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "la",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1921",
+  "origin": "multiple possibilities",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "lanpan",
+  "book": "ku suli",
+  "usage": "uncommon",
+  "ucsur": "F1985",
+  "origin": "Greek",
+  "creators": [
+   "jan Wesu",
+   "jan Maliku",
+   "jan inwin"
+  ],
+  "see": [
+   "jo",
+   "alasa"
+  ],
+  "audio": true
+ },
+ {
+  "id": "lape",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1922",
+  "origin": "Dutch",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "laso",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1923",
+  "origin": "Welsh",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "lawa",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1924",
+  "origin": "Serbo-Croatian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "leko",
+  "book": "ku suli",
+  "usage": "common",
+  "ucsur": "F197C",
+  "origin": "multiple possibilities",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "sike"
+  ],
+  "audio": true
+ },
+ {
+  "id": "len",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1925",
+  "origin": "Acadian French",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "lete",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1926",
+  "origin": "Acadian French",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "seli"
+  ],
+  "audio": true
+ },
+ {
+  "id": "li",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1927",
+  "origin": "Esperanto",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "o"
+  ],
+  "audio": true
+ },
+ {
+  "id": "lili",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1928",
+  "origin": "Tok Pisin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "suli"
+  ],
+  "audio": true
+ },
+ {
+  "id": "linja",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1929",
+  "origin": "Finnish",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "palisa"
+  ],
+  "audio": true
+ },
+ {
+  "id": "lipu",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F192A",
+  "origin": "Finnish",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "loje",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F192B",
+  "origin": "Dutch",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "lon",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F192C",
+  "origin": "Tok Pisin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "tenpo",
+   "ma"
+  ],
+  "audio": true
+ },
+ {
+  "id": "luka",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F192D",
+  "origin": "Serbo-Croatian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "noka"
+  ],
+  "audio": true
+ },
+ {
+  "id": "lukin",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F192E",
+  "origin": "Tok Pisin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "oko",
+   "alasa"
+  ],
+  "audio": true
+ },
+ {
+  "id": "lupa",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F192F",
+  "origin": "Lojban",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "ma",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1930",
+  "origin": "Finnish",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "majuna",
+  "book": "ku lili",
+  "usage": "uncommon",
+  "ucsur": "F19A2",
+  "origin": "Esperanto",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "suli",
+   "tenpo"
+  ],
+  "audio": true
+ },
+ {
+  "id": "mama",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1931",
+  "origin": "Georgian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "mani",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1932",
+  "origin": "English",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "esun"
+  ],
+  "audio": true
+ },
+ {
+  "id": "meli",
+  "book": "pu",
+  "usage": "common",
+  "ucsur": "F1933",
+  "origin": "Tok Pisin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "mije",
+   "tonsi"
+  ],
+  "audio": true
+ },
+ {
+  "id": "meso",
+  "book": "ku suli",
+  "usage": "uncommon",
+  "ucsur": "F1982",
+  "origin": "Greek",
+  "creators": [
+   "jan Olipija"
+  ],
+  "see": [
+   "insa"
+  ],
+  "audio": true
+ },
+ {
+  "id": "mi",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1934",
+  "origin": "Esperanto",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "mije",
+  "book": "pu",
+  "usage": "common",
+  "ucsur": "F1935",
+  "origin": "Finnish",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "meli",
+   "tonsi"
+  ],
+  "audio": true
+ },
+ {
+  "id": "misikeke",
+  "book": "ku suli",
+  "usage": "common",
+  "ucsur": "F1987",
+  "origin": "Ojibwe",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "moku",
+   "pona"
+  ],
+  "audio": true
+ },
+ {
+  "id": "moku",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1936",
+  "origin": "Japanese",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "moli",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1937",
+  "origin": "Acadian French",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "pini"
+  ],
+  "audio": true
+ },
+ {
+  "id": "monsi",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1938",
+  "origin": "Acadian French",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "sinpin"
+  ],
+  "audio": true
+ },
+ {
+  "id": "monsuta",
+  "book": "ku suli",
+  "usage": "core",
+  "ucsur": "F197D",
+  "origin": "Japanese",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "pilin",
+   "ike",
+   "nasa"
+  ],
+  "audio": true
+ },
+ {
+  "id": "mu",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1939",
+  "origin": "onomatopoeia",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "kalama"
+  ],
+  "audio": true
+ },
+ {
+  "id": "mun",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F193A",
+  "origin": "English",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "suno"
+  ],
+  "audio": true
+ },
+ {
+  "id": "musi",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F193B",
+  "origin": "Esperanto",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "pona"
+  ],
+  "audio": true
+ },
+ {
+  "id": "mute",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F193C",
+  "origin": "Esperanto",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "wan",
+   "tu",
+   "ale"
+  ],
+  "audio": true
+ },
+ {
+  "id": "n",
+  "book": "ku suli",
+  "usage": "common",
+  "ucsur": "F1986",
+  "origin": "onomatopoeia",
+  "creators": [
+   "kala kala"
+  ],
+  "see": [
+   "a"
+  ],
+  "audio": true
+ },
+ {
+  "id": "namako",
+  "book": "ku suli",
+  "usage": "common",
+  "ucsur": "F1978",
+  "origin": "multiple possibilities",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "sin"
+  ],
+  "audio": true
+ },
+ {
+  "id": "nanpa",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F193D",
+  "origin": "Tok Pisin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "nasa",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F193E",
+  "origin": "Tok Pisin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "nasin",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F193F",
+  "origin": "Serbo-Croatian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "nena",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1940",
+  "origin": "Finnish",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "ni",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1941",
+  "origin": "Cantonese",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "ona"
+  ],
+  "audio": true
+ },
+ {
+  "id": "nimi",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1942",
+  "origin": "Finnish",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "noka",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1943",
+  "origin": "Serbo-Croatian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "luka"
+  ],
+  "audio": true
+ },
+ {
+  "id": "o",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1944",
+  "origin": "Georgian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "li"
+  ],
+  "audio": true
+ },
+ {
+  "id": "oko",
+  "book": "ku suli",
+  "usage": "uncommon",
+  "ucsur": "F197A",
+  "origin": "Serbo-Croatian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "lukin"
+  ],
+  "audio": true
+ },
+ {
+  "id": "olin",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1945",
+  "origin": "Serbo-Croatian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "ona",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1946",
+  "origin": "Serbo-Croatian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "ni"
+  ],
+  "audio": true
+ },
+ {
+  "id": "open",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1947",
+  "origin": "English",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "kama"
+  ],
+  "audio": true
+ },
+ {
+  "id": "pakala",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1948",
+  "origin": "Tok Pisin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "pini",
+   "kipisi"
+  ],
+  "audio": true
+ },
+ {
+  "id": "pali",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1949",
+  "origin": "Esperanto",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "palisa",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F194A",
+  "origin": "Serbo-Croatian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "linja"
+  ],
+  "audio": true
+ },
+ {
+  "id": "pan",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F194B",
+  "origin": "multiple",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "moku",
+   "kili"
+  ],
+  "audio": true
+ },
+ {
+  "id": "pana",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F194C",
+  "origin": "multiple possibilities",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "pi",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F194D",
+  "origin": "Tok Pisin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "pilin",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F194E",
+  "origin": "Tok Pisin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "pimeja",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F194F",
+  "origin": "Finnish",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "suno",
+   "walo"
+  ],
+  "audio": true
+ },
+ {
+  "id": "pini",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1950",
+  "origin": "multiple possibilities",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "open",
+   "kama"
+  ],
+  "audio": true
+ },
+ {
+  "id": "pipi",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1951",
+  "origin": "Acadian French",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "poka",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1952",
+  "origin": "Serbo-Croatian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "lon"
+  ],
+  "audio": true
+ },
+ {
+  "id": "poki",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1953",
+  "origin": "Tok Pisin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "pona",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1954",
+  "origin": "Esperanto",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "ike"
+  ],
+  "audio": true
+ },
+ {
+  "id": "pu",
+  "book": "pu",
+  "usage": "uncommon",
+  "ucsur": "F1955",
+  "origin": "multiple possibilities",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "ku",
+   "su"
+  ],
+  "audio": true
+ },
+ {
+  "id": "sama",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1956",
+  "origin": "multiple",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "ante"
+  ],
+  "audio": true
+ },
+ {
+  "id": "seli",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1957",
+  "origin": "Georgian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "lete"
+  ],
+  "audio": true
+ },
+ {
+  "id": "selo",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1958",
+  "origin": "Esperanto",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "seme",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1959",
+  "origin": "Mandarin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "sewi",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F195A",
+  "origin": "Georgian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "anpa"
+  ],
+  "audio": true
+ },
+ {
+  "id": "sijelo",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F195B",
+  "origin": "Serbo-Croatian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "sike",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F195C",
+  "origin": "English",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "leko"
+  ],
+  "audio": true
+ },
+ {
+  "id": "sin",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F195D",
+  "origin": "Mandarin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "namako"
+  ],
+  "audio": true
+ },
+ {
+  "id": "sina",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F195E",
+  "origin": "Finnish",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "sinpin",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F195F",
+  "origin": "Cantonese",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "monsi"
+  ],
+  "audio": true
+ },
+ {
+  "id": "sitelen",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1960",
+  "origin": "Dutch",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "soko",
+  "book": "ku suli",
+  "usage": "common",
+  "ucsur": "F1981",
+  "origin": "Georgian",
+  "creators": [
+   "jan inwin",
+   "kala kala/jan Salan"
+  ],
+  "see": [
+   "kasi",
+   "kili"
+  ],
+  "audio": true
+ },
+ {
+  "id": "sona",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1961",
+  "origin": "Georgian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "soweli",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1962",
+  "origin": "Georgian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "su",
+  "book": "ku lili",
+  "usage": "uncommon",
+  "ucsur": "F19A6",
+  "origin": "a priori",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "pu",
+   "ku"
+  ],
+  "audio": true
+ },
+ {
+  "id": "suli",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1963",
+  "origin": "Finnish",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "lili"
+  ],
+  "audio": true
+ },
+ {
+  "id": "suno",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1964",
+  "origin": "Esperanto",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "mun",
+   "pimeja"
+  ],
+  "audio": true
+ },
+ {
+  "id": "supa",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1965",
+  "origin": "Esperanto",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "sinpin"
+  ],
+  "audio": true
+ },
+ {
+  "id": "suwi",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1966",
+  "origin": "Tok Pisin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "pona"
+  ],
+  "audio": true
+ },
+ {
+  "id": "tan",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1967",
+  "origin": "Cantonese",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "taso",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1968",
+  "origin": "Tok Pisin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "tawa",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1969",
+  "origin": "English",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "awen",
+   "kama"
+  ],
+  "audio": true
+ },
+ {
+  "id": "telo",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F196A",
+  "origin": "Acadian French",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "tenpo",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F196B",
+  "origin": "Esperanto",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "lon"
+  ],
+  "audio": true
+ },
+ {
+  "id": "toki",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F196C",
+  "origin": "Tok Pisin",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "tomo",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F196D",
+  "origin": "Esperanto",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "poki"
+  ],
+  "audio": true
+ },
+ {
+  "id": "tonsi",
+  "book": "ku suli",
+  "usage": "common",
+  "ucsur": "F197E",
+  "origin": "Mandarin",
+  "creators": [
+   "jan inwin"
+  ],
+  "see": [
+   "meli",
+   "mije",
+   "kule"
+  ],
+  "audio": true
+ },
+ {
+  "id": "tu",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F196E",
+  "origin": "multiple",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "kipisi"
+  ],
+  "audio": true
+ },
+ {
+  "id": "unpa",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F196F",
+  "origin": "onomatopoeia",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "uta",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1970",
+  "origin": "Serbo-Croatian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "utala",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1971",
+  "origin": "Serbo-Croatian",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "ike",
+   "anpa"
+  ],
+  "audio": true
+ },
+ {
+  "id": "walo",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1972",
+  "origin": "Finnish",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "pimeja"
+  ],
+  "audio": true
+ },
+ {
+  "id": "wan",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1973",
+  "origin": "English",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "tu",
+   "mute"
+  ],
+  "audio": true
+ },
+ {
+  "id": "waso",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1974",
+  "origin": "Acadian French",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "wawa",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1975",
+  "origin": "Finnish",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ },
+ {
+  "id": "weka",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1976",
+  "origin": "Dutch",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [
+   "pini"
+  ],
+  "audio": true
+ },
+ {
+  "id": "wile",
+  "book": "pu",
+  "usage": "core",
+  "ucsur": "F1977",
+  "origin": "Dutch",
+  "creators": [
+   "jan Sonja"
+  ],
+  "see": [],
+  "audio": true
+ }
+]

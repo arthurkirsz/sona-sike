@@ -1,0 +1,55 @@
+# sona sike
+
+**Learn toki pona, the language of 129 common words.** Short lessons, spaced repetition, a dictionary and stories. Free, no account, works offline.
+
+**[sona-sike.vercel.app](https://sona-sike.vercel.app)** · interface in English and French
+
+![All the toki pona signs on one page](public/og-en.png)
+
+*sona sike* means "knowledge in a circle": what you learn, and what comes back.
+
+## What it does
+
+- **22 lessons** that teach every common word and the whole core grammar. A sentence never uses a word you haven't met, and a test enforces it.
+- **Spaced repetition** with [FSRS-7](https://github.com/open-spaced-repetition/ts-fsrs). Each word starts as toki pona to meaning, then opens the reverse card, then its sitelen pona sign.
+- **A wall of signs** that darken as your memory of them grows.
+- **A dictionary** of 138 words with recordings, sentences and definitions in 35 languages, from [Linku](https://linku.la).
+- **Six original stories** you can read word by word, in Latin letters or sitelen pona.
+- **Your name in toki pona**, written in a cartouche you can download.
+- **Private by design**: progress stays in your browser. Export it to back it up or change device.
+
+## Run it
+
+Node 24 or later, and pnpm.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+| Command | What it does |
+| --- | --- |
+| `pnpm test` | Unit tests: scheduling, storage, exercises, names, and the content itself |
+| `pnpm e2e` | Browser tests, including a full lesson and offline use (after `pnpm build`). Uses your installed Chrome |
+| `pnpm sync:linku` | Refreshes the words and definitions from Linku (`--audio` for the recordings) |
+
+## Where things are
+
+- `content/`: lessons, stories, short glosses and glyph hints
+- `lib/`: spaced repetition, storage, exercises, name adaptation, sitelen pona conversion
+- `data/`: generated from Linku, not edited by hand
+- `public/sw.js`: offline support. New lesson or story ids must be added there, and a test checks it
+
+## Contribute
+
+Corrections from toki pona speakers are especially welcome: [open an issue](https://github.com/arthurkirsz/sona-sike/issues). To add an interface language, add its code to `lib/langs.ts` and follow the TypeScript errors, which point at most missing translations. A few places still choose between two languages (`grep -rn "=== 'fr'"` lists them, including the glosses table). Open an issue first and we'll sort it out together.
+
+## Licences
+
+Code: [MIT](LICENSE). Lessons, definitions and recordings: CC BY-SA 4.0. Details in [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+
+---
+
+**En français :** sona sike apprend le toki pona avec des leçons courtes, des révisions espacées, un dictionnaire et des histoires. Gratuit, sans compte, hors ligne : [sona-sike.vercel.app/fr](https://sona-sike.vercel.app/fr).
+
+toki pona li pona tawa sina la, o kama!
