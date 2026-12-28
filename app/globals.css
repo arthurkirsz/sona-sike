@@ -208,6 +208,12 @@ progress::-moz-progress-bar { background: var(--jelo); }
 .review-top { display: flex; justify-content: space-between; align-items: center; width: min(100% - 2rem, 46rem); min-height: 2.75rem; margin: 0 auto; color: var(--soft); }
 .answer { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: 100%; margin-top: 1rem; padding-top: 1rem; border-top: var(--stroke) solid var(--line); outline: none; }
 .example { margin-top: 0.75rem; }
+.say { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border: var(--stroke) solid; border-radius: 50%; color: var(--accent); font-size: 1.35rem; line-height: 1; vertical-align: middle; margin-left: 0.4rem; }
+.say .g { line-height: 1; }
+.reader .say { margin: 0 0.6rem 0 0; }
+.actions.free:empty { display: none; }
+.actions.free { margin: 1.5rem 0; }
+.report { margin-top: 2.5rem; color: var(--soft); font-size: 0.95rem; }
 .review-bar { position: sticky; bottom: 0; background: var(--bg); padding: 0.75rem 1rem 1rem; display: grid; justify-items: center; gap: 0.6rem; }
 .grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; width: min(100%, 40rem); }
 .grade { display: grid; justify-items: center; align-content: center; min-height: 4rem; border: var(--stroke) solid var(--ink); border-radius: 1.5rem; line-height: 1.25; }
@@ -271,6 +277,8 @@ summary { cursor: pointer; font-weight: 800; font-size: 1.15rem; padding: 0.5rem
 .lookup p { line-height: 1.35; }
 .lookup .g { font-size: 2.2rem; vertical-align: middle; margin-right: 0.6rem; line-height: 1; }
 .lookup a { color: inherit; font-weight: 800; }
+.lookup { justify-content: space-between; gap: 1rem; }
+.lookup .add { font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; min-height: 2.75rem; line-height: 1.2; text-align: right; }
 
 /* Écrire */
 .tool { margin-top: 3rem; }

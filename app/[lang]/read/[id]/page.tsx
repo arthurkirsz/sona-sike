@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Report } from '../../../../components/Report'
 import { Reader } from '../../../../components/Reader'
 import { texts } from '../../../../content/texts'
 import { langOf, pageMeta } from '../../../../lib/page'
@@ -25,6 +26,7 @@ export default async function Page({ params }: Props) {
       <h1 lang="tok">{x.title}</h1>
       <p className="lead">{x.about[lang]}</p>
       <Reader text={x} lang={lang} />
+      <Report lang={lang} path={`/read/${x.id}`} what={x.title} />
     </article>
   )
 }

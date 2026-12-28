@@ -4,16 +4,22 @@ import { useState } from 'react'
 import { gloss } from '../content/glosses'
 import type { Text } from '../content/texts'
 import { say } from '../lib/audio'
+import { lessonOfWord } from '../content/lessons'
+import { addWord, useReady, useStore } from '../lib/store'
 import type { Lang } from '../lib/langs'
 import { tokenize } from '../lib/text'
 import { ui } from '../lib/ui'
 import { Glyph, Sitelen } from './Glyph'
+import { SayButton } from './SayButton'
 
 export function Reader({ text, lang }: { text: Text; lang: Lang }) {
   const t = ui[lang].read
   const [script, setScript] = useState<'latin' | 'sitelen'>('latin')
   const [open, setOpen] = useState<ReadonlySet<number>>(new Set())
   const [word, setWord] = useState<{ text: string; name: boolean } | null>(null)
+  const ready = useReady()
+  const { cards } = useStore()
+  const canAdd = ready && word && !word.name && lessonOfWord.has(word.text) && !cards[`m:${word.text}`]
   const all = open.size === text.lines.length
   const toggle = (i: number) => { const n = new Set(open); if (!n.delete(i)) n.add(i); setOpen(n) }
   return (
@@ -34,12 +40,14 @@ export function Reader({ text, lang }: { text: Text; lang: Lang }) {
                 </button>
               ) : <span key={j}>{script === 'sitelen' ? tok.text.replace(/\S/g, (c) => (/[.!?:]/.test(c) ? c : '')) : tok.text}</span>)}
             </p>
+            <SayButton tp={line.tp} lang={lang} />
             <button type="button" className="reveal" aria-expanded={open.has(i)} onClick={() => toggle(i)}>{open.has(i) ? line[lang] : t.reveal}</button>
           </li>
         ))}
       </ol>
       <div className="lookup" role="status">
         {word ? (word.name ? <p><b lang="tok">{word.text}</b> {t.name}</p> : <p><Glyph word={word.text} /><Link href={`/${lang}/words/${word.text}`} lang="tok">{word.text}</Link> {gloss(word.text, lang)}</p>) : <p>{t.pick}</p>}
+        {canAdd && <button type="button" className="add" onClick={() => addWord(word.text)}>{ui[lang].words.add}</button>}
       </div>
     </>
   )

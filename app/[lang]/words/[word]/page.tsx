@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Glyph, Interlinear } from '../../../../components/Glyph'
+import { Report } from '../../../../components/Report'
+import { SayButton } from '../../../../components/SayButton'
 import { WordTools } from '../../../../components/WordTools'
 import { glyphHint } from '../../../../content/glosses'
 import { allSentences, lessonById, lessonOfWord } from '../../../../content/lessons'
@@ -41,7 +43,7 @@ export default async function Page({ params }: Props) {
       {hint && <section><h2>{t.glyph}</h2><p>{hint}</p></section>}
       {examples.length > 0 && (
         <section><h2>{t.examples}</h2>
-          <ul className="examples">{examples.map((s) => <li key={s.id}><Interlinear tp={s.tp} lang={lang} /><span className="meaning">{s[lang]}</span></li>)}</ul>
+          <ul className="examples">{examples.map((s) => <li key={s.id}><Interlinear tp={s.tp} lang={lang} /><span className="meaning">{s[lang]} <SayButton tp={s.tp} lang={lang} /></span></li>)}</ul>
         </section>
       )}
       {note?.commentary && <section><h2>{t.note}</h2><p>{note.commentary}</p></section>}
@@ -56,6 +58,7 @@ export default async function Page({ params }: Props) {
         <dl className="langs">{otherLanguages(word, lang).map((o) => <div key={o.id}><dt lang={o.locale}>{o.name}</dt><dd lang={o.locale} dir={o.dir}>{o.text}</dd></div>)}</dl>
       </details>
       <p className="source">{t.source}</p>
+      <Report lang={lang} path={`/words/${word}`} what={word} />
     </article>
   )
 }

@@ -66,17 +66,19 @@ describe('file de révision', () => {
 
 describe('ouverture des cartes', () => {
   const ok = { ...newCard(T0), reps: 2, state: 2 }
-  const on = { production: true, glyphs: true }
+  const on = { production: true, glyphs: true, listening: true }
   it('suit l’ordre sens, mot, glyphe', () => {
     expect(unlockedBy('m:toki', ok, {}, on)).toBe('w:toki')
     expect(unlockedBy('w:toki', ok, { 'w:toki': ok }, on)).toBe('s:toki')
-    expect(unlockedBy('s:toki', ok, {}, on)).toBeNull()
+    expect(unlockedBy('s:toki', ok, {}, on)).toBe('l:toki')
+    expect(unlockedBy('l:toki', ok, {}, on)).toBeNull()
     expect(unlockedBy('t:mi moku', ok, {}, on)).toBeNull()
   })
   it('attend une deuxième réussite et respecte les réglages', () => {
     expect(unlockedBy('m:toki', { ...ok, reps: 1 }, {}, on)).toBeNull()
-    expect(unlockedBy('m:toki', ok, {}, { production: false, glyphs: true })).toBe('s:toki')
-    expect(unlockedBy('m:toki', ok, {}, { production: false, glyphs: false })).toBeNull()
+    expect(unlockedBy('m:toki', ok, {}, { production: false, glyphs: true, listening: true })).toBe('s:toki')
+    expect(unlockedBy('m:toki', ok, {}, { production: false, glyphs: false, listening: false })).toBeNull()
+    expect(unlockedBy('w:toki', ok, {}, { production: true, glyphs: false, listening: true })).toBe('l:toki')
     expect(unlockedBy('m:toki', ok, { 'w:toki': ok }, on)).toBeNull()
   })
 })

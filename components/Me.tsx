@@ -34,7 +34,7 @@ export function Me({ lang }: { lang: Lang }) {
     [levels.filter((l) => l > 0).length, t.known], [levels.filter((l) => l >= 3).length, t.solid],
     [n ? `${Math.round((ok / n) * 100)} %` : '…', t.recall], [Object.values(state.days).filter((d) => d.n > 0).length, t.days],
   ] as const
-  const toggle = (k: 'production' | 'glyphs' | 'sentences' | 'sound') => (
+  const toggle = (k: 'production' | 'glyphs' | 'listening' | 'sentences' | 'sound') => (
     <label className="check"><input type="checkbox" checked={s[k]} onChange={(e) => setSettings({ [k]: e.target.checked })} /><span>{t[k]}</span></label>
   )
   const applyTheme = (theme: Settings['theme']) => {
@@ -82,7 +82,7 @@ export function Me({ lang }: { lang: Lang }) {
           <select value={s.retention} onChange={(e) => setSettings({ retention: Number(e.target.value) })}>{[...new Set([0.8, 0.85, 0.9, 0.95, s.retention])].sort().map((x) => <option key={x} value={x}>{Math.round(x * 100)} %</option>)}</select>
         </label>
         <p className="hint">{t.retentionHelp}</p>
-        {toggle('production')}{toggle('glyphs')}{toggle('sentences')}{toggle('sound')}
+        {toggle('production')}{toggle('glyphs')}{toggle('listening')}{toggle('sentences')}{toggle('sound')}
         <label className="field"><span>{t.theme}</span>
           <select value={s.theme} onChange={(e) => applyTheme(e.target.value as Settings['theme'])}>{(['auto', 'light', 'dark'] as const).map((x) => <option key={x} value={x}>{t.themes[x]}</option>)}</select>
         </label>

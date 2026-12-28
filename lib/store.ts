@@ -2,13 +2,14 @@
 import { useSyncExternalStore } from 'react'
 import { taughtWords } from '../content/glosses'
 import { lessonById, sentenceById, sentenceId } from '../content/lessons'
-import { dayKey, getScheduler, Again, Good, Hard, kindOf, contentOf, newCard, review, tomorrow, unlockedBy, type Card, type Cards, type Grade } from './srs'
+import { dayKey, getScheduler, Again, Easy, Good, Hard, kindOf, contentOf, newCard, review, tomorrow, unlockedBy, type Card, type Cards, type Grade } from './srs'
 
 export type Settings = {
   session: number
   retention: number
   production: boolean
   glyphs: boolean
+  listening: boolean
   sentences: boolean
   sound: boolean
   theme: 'auto' | 'light' | 'dark'
@@ -23,7 +24,7 @@ export type State = {
 }
 
 export const KEY = 'sona-sike'
-const defaults: Settings = { session: 20, retention: 0.9, production: true, glyphs: true, sentences: true, sound: true, theme: 'auto' }
+const defaults: Settings = { session: 20, retention: 0.9, production: true, glyphs: true, listening: true, sentences: true, sound: true, theme: 'auto' }
 export const empty = (): State => ({ v: 1, cards: {}, lessons: {}, days: {}, settings: { ...defaults } })
 
 const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
@@ -37,7 +38,7 @@ function readCard(v: unknown): Card | null {
   return { state, status, stability, stabilityFast, difficulty, due, last, reps, lapses, days, step }
 }
 const knownCard = (key: string) =>
-  /^[mws]:/.test(key) ? taughtWords.includes(contentOf(key)) : key.startsWith('t:') && sentenceById.has(contentOf(key))
+  /^[mwsl]:/.test(key) ? taughtWords.includes(contentOf(key)) : key.startsWith('t:') && sentenceById.has(contentOf(key))
 
 /** Lit une sauvegarde ou un fichier importé. Lève une erreur si ce n'en est pas un. */
 export function parse(text: string): State {
@@ -57,7 +58,7 @@ export function parse(text: string): State {
     const s = out.settings
     if (num(r.session) && r.session >= 5 && r.session <= 200) s.session = r.session
     if (num(r.retention) && r.retention >= 0.8 && r.retention <= 0.95) s.retention = r.retention
-    for (const k of ['production', 'glyphs', 'sentences', 'sound'] as const) if (typeof r[k] === 'boolean') s[k] = r[k]
+    for (const k of ['production', 'glyphs', 'listening', 'sentences', 'sound'] as const) if (typeof r[k] === 'boolean') s[k] = r[k]
     if (r.theme === 'light' || r.theme === 'dark' || r.theme === 'auto') s.theme = r.theme
   }
   return out
@@ -121,7 +122,7 @@ export const setSettings = (patch: Partial<Settings>) => set({ ...load(), settin
 const REVIEW_SENTENCES = 3
 
 /** Termine une leçon : ses mots, et quelques phrases, entrent dans les révisions. */
-export async function finishLesson(id: string, missed: ReadonlySet<string>, now = Date.now()) {
+export async function finishLesson(id: string, missed: ReadonlySet<string>, now = Date.now(), grade: Grade = Good) {
   const lesson = lessonById.get(id)
   if (!lesson) return
   const s = await getScheduler(load().settings.retention)
@@ -131,7 +132,7 @@ export async function finishLesson(id: string, missed: ReadonlySet<string>, now 
     const key = `m:${word}`
     if (cards[key]) continue
     // La leçon compte comme première révision, puis tout le monde repasse demain.
-    const first = review(s, key, newCard(now), missed.has(word) ? Hard : Good, now)
+    const first = review(s, key, newCard(now), missed.has(word) ? Hard : grade, now)
     cards[key] = { ...first, due: tomorrow(now), days: 1 }
   }
   if (before.settings.sentences) {
@@ -141,6 +142,20 @@ export async function finishLesson(id: string, missed: ReadonlySet<string>, now 
     }
   }
   set({ ...before, cards, lessons: { ...before.lessons, [id]: before.lessons[id] ?? now } })
+}
+
+/** Leçon déjà connue : ses mots passent demain en révision, pour vérifier. Renvoie une fonction qui annule. */
+export async function skipLesson(id: string, now = Date.now()): Promise<() => void> {
+  const before = load()
+  await finishLesson(id, new Set(), now, Easy)
+  const added = Object.keys(load().cards).filter((k) => !before.cards[k])
+  return () => {
+    const cur = load()
+    const cards = { ...cur.cards }
+    for (const k of added) delete cards[k]
+    const { [id]: _, ...rest } = cur.lessons
+    set({ ...cur, cards, lessons: before.lessons[id] ? cur.lessons : rest })
+  }
 }
 
 /** Ajoute un mot aux révisions sans passer par sa leçon. */
@@ -175,11 +190,11 @@ export async function answer(key: string, grade: Grade, now = Date.now()): Promi
 
 /** Cartes que les réglages actuels laissent passer. */
 export function activeCards(s: State): Cards {
-  const { production, glyphs, sentences } = s.settings
+  const { production, glyphs, listening, sentences } = s.settings
   return Object.fromEntries(
     Object.entries(s.cards).filter(([k]) => {
       const kind = kindOf(k)
-      return kind === 'm' || (kind === 'w' && production) || (kind === 's' && glyphs) || (kind === 't' && sentences)
+      return kind === 'm' || (kind === 'w' && production) || (kind === 's' && glyphs) || (kind === 'l' && listening) || (kind === 't' && sentences)
     }),
   )
 }

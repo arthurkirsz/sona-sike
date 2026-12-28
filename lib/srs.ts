@@ -5,10 +5,11 @@ import { DefaultScheduler, Rating, type Grade } from 'ts-fsrs'
  *
  * Une carte est identifiée par « type:contenu » :
  *   m:toki  mot → sens       w:toki  sens → mot
- *   s:toki  glyphe → mot     t:mi moku  phrase → sens
- * m arrive avec la leçon. w s'ouvre quand m est retenu un autre jour, puis s après w.
+ *   s:toki  glyphe → mot     l:toki  enregistrement → sens
+ *   t:mi moku  phrase → sens
+ * m arrive avec la leçon. w s'ouvre quand m est retenu un autre jour, puis s, puis l.
  */
-export type Kind = 'm' | 'w' | 's' | 't'
+export type Kind = 'm' | 'w' | 's' | 'l' | 't'
 export type Card = {
   state: number
   status: string
@@ -141,16 +142,16 @@ export function queue(cards: Cards, now: number, limit = Infinity): string[] {
   return out
 }
 
-export type Unlocks = { production: boolean; glyphs: boolean }
+export type Unlocks = { production: boolean; glyphs: boolean; listening: boolean }
 /** Carte ouverte par une réussite, ou null. */
 export function unlockedBy(key: string, after: Card, cards: Cards, on: Unlocks): string | null {
   const kind = kindOf(key)
-  if ((kind !== 'm' && kind !== 'w') || after.reps < 2 || after.state !== 2) return null
-  const word = contentOf(key)
-  const chain: string[] = []
-  if (kind === 'm' && on.production) chain.push(`w:${word}`)
-  if (on.glyphs && (kind === 'w' || !on.production)) chain.push(`s:${word}`)
-  return chain.find((k) => !cards[k]) ?? null
+  if (kind === 't' || after.reps < 2 || after.state !== 2) return null
+  const wanted = { m: true, w: on.production, s: on.glyphs, l: on.listening }
+  const order = ['m', 'w', 's', 'l'] as const
+  const next = order.slice(order.indexOf(kind) + 1).find((k) => wanted[k])
+  const opened = next && `${next}:${contentOf(key)}`
+  return opened && !cards[opened] ? opened : null
 }
 
 /** Solidité d'un mot, de 0 (inconnu) à 4 (ancré), d'après sa carte la mieux sue. */

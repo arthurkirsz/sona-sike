@@ -149,6 +149,74 @@ test('un texte se lit mot à mot', async ({ page }) => {
   await expect(page.locator('.reader.sitelen')).toBeVisible()
 })
 
+test('on passe une leçon connue, puis on pratique ses phrases', async ({ page }) => {
+  test.slow()
+  // On compte les sons réellement programmés par le navigateur.
+  await page.addInitScript(() => {
+    const w = window as unknown as { played: number }
+    w.played = 0
+    const start = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (...a: Parameters<typeof start>) { w.played++; return start.apply(this, a) }
+  })
+  const played = () => page.evaluate(() => (window as unknown as { played: number }).played)
+  await page.goto('/fr/practice')
+  await expect(page.getByText('D’abord une leçon')).toBeVisible()
+  await page.goto('/fr/lessons/mi-en-sina')
+  await page.getByRole('button', { name: 'Écouter mi pona', exact: true }).click()
+  await expect.poll(played).toBe(2)
+  await page.getByRole('button', { name: 'Je la connais déjà' }).click()
+  await page.getByRole('button', { name: 'Annuler' }).click()
+  await page.getByRole('button', { name: 'Je la connais déjà' }).click()
+  await expect(page.getByText('Leçon passée')).toBeVisible()
+  await page.goto('/fr/lessons')
+  await page.getByRole('link', { name: 'Pratiquer des phrases' }).click()
+  const dictated = new Map<string, string[]>()
+  for (let i = 0; i < 60; i++) {
+    const done = page.getByRole('heading', { name: 'pona a!' })
+    await expect(page.locator(`[data-step="${i}"]`).or(done)).toBeVisible()
+    if (await done.isVisible()) break
+    const ask = await page.locator('h1').innerText()
+    if (ask === 'Que veut dire cette phrase ?') {
+      const tp = (await page.locator('.target').innerText()).trim()
+      await page.getByRole('button', { name: l1.sentences.find((s) => s.tp === tp)!.fr, exact: true }).click()
+    } else if (ask === 'Dis-le en toki pona') {
+      for (const w of byFr(await page.locator('.target').innerText()).tp.split(' ')) await page.locator('.tiles').getByRole('button', { name: w, exact: true }).first().click()
+      await page.getByRole('button', { name: 'Vérifier' }).click()
+      await expect(page.getByText('Oui !')).toBeVisible()
+    } else {
+      // Dictée : on se trompe, la phrase est donnée, puis on continue. Au retour, on la connaît.
+      const tiles = (await page.locator('.tiles button').evaluateAll((all) => all.map((b) => b.lastChild!.textContent!))).sort()
+      // Deux dictées peuvent avoir les mêmes étiquettes : on tire parmi les réponses déjà vues.
+      const answers = dictated.get(tiles.join()) ?? []
+      dictated.set(tiles.join(), answers)
+      const tp = answers[Math.floor(Math.random() * answers.length)] ?? tiles[0]!
+      const before = await played()
+      await page.getByRole('button', { name: 'Écouter', exact: true }).click()
+      await expect.poll(played).toBeGreaterThan(before)
+      for (const w of tp.split(' ')) {
+        const tile = page.locator('.tiles').getByRole('button', { name: w, exact: true })
+        if (await tile.count()) await tile.first().click()
+      }
+      await page.getByRole('button', { name: 'Vérifier' }).click()
+      const no = page.locator('.verdict.no b')
+      if (await no.count()) { const right = await no.innerText(); if (!answers.includes(right)) answers.push(right) }
+    }
+    await page.getByRole('button', { name: 'Continuer' }).click()
+  }
+  await expect(page.getByText('du premier coup')).toBeVisible()
+  await page.getByRole('button', { name: 'Dix autres phrases' }).click()
+  await expect(page.locator('[data-step="0"]')).toBeVisible()
+})
+
+test('signaler une erreur ouvre un ticket prérempli', async ({ page }) => {
+  await page.goto('/fr/words/pona')
+  const href = await page.getByRole('link', { name: 'Signaler une erreur' }).getAttribute('href')
+  const url = new URL(href!)
+  expect(url.pathname).toBe('/arthurkirsz/sona-sike/issues/new')
+  expect(url.searchParams.get('title')).toBe('Erreur : pona')
+  expect(url.searchParams.get('body')).toContain('/fr/words/pona')
+})
+
 test('404 : une adresse inconnue propose l’accueil', async ({ page }) => {
   const res = await page.goto('/fr/nope')
   expect(res!.status()).toBe(404)
@@ -156,7 +224,7 @@ test('404 : une adresse inconnue propose l’accueil', async ({ page }) => {
 })
 
 test('aucune page ne déborde en largeur', async ({ page }) => {
-  for (const path of ['', '/lessons', '/lessons/pi', '/lessons/pi/practice', '/review', '/words', '/words/kijetesantakalu', '/read', '/read/ilo-pakala', '/write', '/me', '/about']) for (const lang of ['fr', 'en']) {
+  for (const path of ['', '/lessons', '/lessons/pi', '/lessons/pi/practice', '/review', '/words', '/words/kijetesantakalu', '/read', '/read/ilo-pakala', '/write', '/me', '/about', '/practice']) for (const lang of ['fr', 'en']) {
     await page.goto(`/${lang}${path}`)
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(over, `/${lang}${path}`).toBeLessThanOrEqual(0)
@@ -169,7 +237,7 @@ test('hors ligne : une leçon jamais ouverte marche sans réseau', async ({ page
   await expect.poll(() => page.evaluate(async () => {
     const name = (await caches.keys()).find((k) => k.startsWith('pages-'))
     const files = await caches.open('files-1')
-    return (name ? (await (await caches.open(name)).keys()).length : 0) >= 58 && !!(await files.match('/kalama/wile.mp3'))
+    return (name ? (await (await caches.open(name)).keys()).length : 0) >= 59 && !!(await files.match('/kalama/wile.mp3'))
   }), { timeout: 60_000 }).toBe(true)
   await context.setOffline(true)
   await page.goto('/fr/lessons/kasi/practice')

@@ -12,6 +12,8 @@
 
 - **22 lessons** that teach every common word and the whole core grammar. A sentence never uses a word you haven't met, and a test enforces it.
 - **Spaced repetition** with [FSRS-7](https://github.com/open-spaced-repetition/ts-fsrs). Each word starts as toki pona to meaning, then opens the reverse card, then its sitelen pona sign.
+- **Listening**: hear any sentence word by word, take dictation, and review words by ear.
+- **Free sentence practice** once the day's reviews are done. If you already know a lesson, skip it and its words go straight to review.
 - **A wall of signs** that darken as your memory of them grows.
 - **A dictionary** of 138 words with recordings, sentences and definitions in 35 languages, from [Linku](https://linku.la).
 - **Six original stories** you can read word by word, in Latin letters or sitelen pona.
@@ -42,7 +44,7 @@ pnpm dev
 
 ## Contribute
 
-Corrections from toki pona speakers are especially welcome: [open an issue](https://github.com/arthurkirsz/sona-sike/issues). To add an interface language, add its code to `lib/langs.ts` and follow the TypeScript errors, which point at most missing translations. A few places still choose between two languages (`grep -rn "=== 'fr'"` lists them, including the glosses table). Open an issue first and we'll sort it out together.
+Corrections from toki pona speakers are especially welcome: every lesson, word and story has a "Report a mistake" link, or [open an issue](https://github.com/arthurkirsz/sona-sike/issues). To add an interface language, add its code to `lib/langs.ts` and follow the TypeScript errors, which point at most missing translations. A few places still choose between two languages (`grep -rn "=== 'fr'"` lists them, including the glosses table). Open an issue first and we'll sort it out together.
 
 ## Licences
 

@@ -58,6 +58,23 @@ describe('sauvegarde', () => {
     const s = store.parse(JSON.stringify({ v: 1, lessons: { nope: 1 }, cards: { 'm:mi': { due: 'x' }, 'm:inconnu': {}, __proto__: {} }, settings: { session: -4, theme: 'rose' } }))
     expect(s).toEqual(store.empty())
   })
+  it('passe une leçon déjà connue, et sait revenir en arrière', async () => {
+    store.addWord('mi', T0)
+    const before = store.getState()
+    const undo = await store.skipLesson('mi-en-sina', T0)
+    expect(store.getState().lessons['mi-en-sina']).toBe(T0)
+    expect(store.getState().cards['m:pona']!.due).toBe(tomorrow(T0))
+    undo()
+    expect(store.getState()).toEqual(before)
+  })
+  it('garde les cartes d’écoute et active ce réglage pour les anciennes sauvegardes', () => {
+    store.addWord('mi', T0)
+    const s = store.getState()
+    const { listening: _, ...old } = s.settings
+    const back = store.parse(JSON.stringify({ ...s, cards: { ...s.cards, 'l:mi': s.cards['m:mi'] }, settings: old }))
+    expect(back.cards['l:mi']).toBeDefined()
+    expect(back.settings.listening).toBe(true)
+  })
   it('met de côté une sauvegarde illisible au lieu de l’écraser', () => {
     mem.set(store.KEY, '{cassé')
     expect(store.getState()).toEqual(store.empty())

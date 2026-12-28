@@ -55,3 +55,14 @@ export function toSitelenPona(text: string): string {
     .join('')
     .replace(/\u3000$/, '')
 }
+
+/** Mots à dire et pauses, ou null si la phrase contient un nom ou un mot sans enregistrement. */
+export function spokenParts(tp: string): { word: string; pause: boolean }[] | null {
+  const parts: { word: string; pause: boolean }[] = []
+  for (const tok of tokenize(tp)) {
+    if (tok.kind === 'word') parts.push({ word: tok.text, pause: false })
+    else if (tok.kind === 'name' || /[A-Za-z]/.test(tok.text)) return null
+    else if (/[.,:;!?]/.test(tok.text) && parts.length) parts.at(-1)!.pause = true
+  }
+  return parts.length ? parts : null
+}

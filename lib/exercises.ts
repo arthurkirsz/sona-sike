@@ -1,4 +1,5 @@
 import { gloss } from '../content/glosses'
+import { spokenParts } from './text'
 import { lessons, type Lesson, type Sentence } from '../content/lessons'
 import type { Lang } from './langs'
 
@@ -8,7 +9,7 @@ export type Step =
   | { type: 'glyph'; word: string; options: string[] }
   | { type: 'listen'; word: string; options: string[] }
   | { type: 'translate'; sentence: Sentence; options: Sentence[] }
-  | { type: 'build'; sentence: Sentence; tiles: string[] }
+  | { type: 'build'; sentence: Sentence; tiles: string[]; heard?: boolean }
 
 export type Random = () => number
 /** Générateur reproductible, pour les tests. */
@@ -33,6 +34,8 @@ export function shuffle<T>(list: readonly T[], rnd: Random): T[] {
 /** Mots d'une phrase, sans ponctuation. */
 export const wordsOf = (tp: string) => tp.replace(/[^A-Za-z ]/g, '').split(/\s+/).filter(Boolean)
 const norm = (tp: string) => wordsOf(tp).join(' ')
+/** Dictée : seule la phrase entendue convient. */
+export const isExact = (sentence: Sentence, given: string[]) => norm(sentence.tp) === given.join(' ')
 export const isRight = (sentence: Sentence, given: string[]) =>
   [sentence.tp, ...(sentence.alts ?? [])].some((ok) => norm(ok) === given.join(' '))
 
@@ -56,6 +59,32 @@ export function reshuffle(step: Step, rnd: Random = Math.random): Step {
 const TOO_CLOSE = [['mi pona', 'mi pilin pona']]
 const tooClose = (a: string, b: string) => TOO_CLOSE.some((p) => p.includes(a) && p.includes(b))
 
+/** Les phrases qui partagent des mots font de meilleurs pièges. */
+function translateStep(sentence: Sentence, seen: Sentence[], rnd: Random): Step {
+  const others = shuffle(seen.filter((x) => x.fr !== sentence.fr && x.en !== sentence.en && !tooClose(x.tp, sentence.tp)), rnd)
+  const mine = new Set(wordsOf(sentence.tp))
+  const shared = (x: Sentence) => wordsOf(x.tp).filter((w) => mine.has(w)).length
+  others.sort((a, b) => shared(b) - shared(a))
+  return { type: 'translate', sentence, options: shuffle([sentence, ...others.slice(0, 2)], rnd) }
+}
+function buildStep(sentence: Sentence, pool: string[], rnd: Random, heard = false): Step {
+  const need = wordsOf(sentence.tp)
+  const extra = shuffle(pool.filter((w) => !need.includes(w)), rnd).slice(0, 3)
+  return { type: 'build', sentence, tiles: shuffle([...need, ...extra], rnd), ...(heard ? { heard } : {}) }
+}
+
+/** Pratique libre : des phrases des leçons faites, à dire, à écouter ou à comprendre. */
+export function buildFree(done: readonly string[], sound = true, rnd: Random = Math.random, count = 10): Step[] {
+  const mine = lessons.filter((l) => done.includes(l.id))
+  const seen = mine.flatMap((l) => l.sentences)
+  const pool = mine.flatMap((l) => l.words)
+  return shuffle(seen, rnd).slice(0, count).map((sentence, i) => {
+    const heard = sound && i % 3 === 1 && spokenParts(sentence.tp) !== null
+    if (heard) return buildStep(sentence, pool, rnd, true)
+    return i % 3 === 2 || sentence.build === false ? translateStep(sentence, seen, rnd) : buildStep(sentence, pool, rnd)
+  })
+}
+
 export function buildLesson(lesson: Lesson, sound = true, rnd: Random = Math.random): Step[] {
   const index = lessons.findIndex((l) => l.id === lesson.id)
   const known = lessons.slice(0, index + 1).flatMap((l) => l.words)
@@ -72,18 +101,7 @@ export function buildLesson(lesson: Lesson, sound = true, rnd: Random = Math.ran
     steps.push({ type: sound && i % 2 ? 'listen' : 'glyph', word, options: wordOptions(word, recent, rnd) }),
   )
   lesson.sentences.forEach((sentence, i) => {
-    if (sentence.build === false || i % 2 === 0) {
-      const others = shuffle(seen.filter((x) => x.fr !== sentence.fr && x.en !== sentence.en && !tooClose(x.tp, sentence.tp)), rnd)
-      // Les phrases qui partagent des mots font de meilleurs pièges.
-      const mine = new Set(wordsOf(sentence.tp))
-      const shared = (x: Sentence) => wordsOf(x.tp).filter((w) => mine.has(w)).length
-      others.sort((a, b) => shared(b) - shared(a))
-      steps.push({ type: 'translate', sentence, options: shuffle([sentence, ...others.slice(0, 2)], rnd) })
-    } else {
-      const need = wordsOf(sentence.tp)
-      const extra = shuffle(recent.filter((w) => !need.includes(w)), rnd).slice(0, 3)
-      steps.push({ type: 'build', sentence, tiles: shuffle([...need, ...extra], rnd) })
-    }
+    steps.push(sentence.build === false || i % 2 === 0 ? translateStep(sentence, seen, rnd) : buildStep(sentence, recent, rnd))
   })
   return steps
 }

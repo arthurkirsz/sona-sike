@@ -1,16 +1,18 @@
 'use client'
 import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gloss, glyphHint } from '../content/glosses'
 import { allSentences, lessonOfWord, sentenceById } from '../content/lessons'
-import { say } from '../lib/audio'
+import { say, saySentence } from '../lib/audio'
 import { wordsOf } from '../lib/exercises'
 import type { Lang } from '../lib/langs'
 import { useNow } from '../lib/now'
 import { Again, contentOf, getScheduler, grades, kindOf, LEARN_AHEAD, preview, queue, type Card, type Grade } from '../lib/srs'
 import { activeCards, answer, getState, useReady, useStore } from '../lib/store'
 import { interval, relative, ui } from '../lib/ui'
+import { FreeLink } from './FreeLink'
 import { Glyph, Sitelen } from './Glyph'
+import { SayButton } from './SayButton'
 
 type Session = { list: string[]; at: number; n: number; ok: number }
 type Undo = { run: () => void; session: Session }
@@ -53,10 +55,17 @@ export function Review({ lang }: { lang: Lang }) {
     const s = await getScheduler(getState().settings.retention)
     setNext(preview(s, key, card, Date.now()))
     setShown(true)
-    if (kindOf(key) !== 't' && kindOf(key) !== 'm') say(contentOf(key))
+    const kind = kindOf(key)
+    if (kind === 't') void saySentence(sentenceById.get(contentOf(key))?.tp ?? '')
+    else if (kind !== 'm') say(contentOf(key))
   }, [key, card, shown])
   useEffect(() => { if (shown) answerRef.current?.focus({ preventScroll: true }) }, [shown])
-  useEffect(() => { if (key && kindOf(key) === 'm') say(contentOf(key)) }, [key, session?.at])
+  useEffect(() => {
+    if (!key) return
+    if (kindOf(key) === 'm') say(contentOf(key))
+    // Sans son, cette carte n'a pas de question : elle parle même si la lecture automatique est coupée.
+    if (kindOf(key) === 'l') say(contentOf(key), true)
+  }, [key, session?.at])
 
   const grade = useCallback(async (g: Grade) => {
     if (!session || !key || !shown || busy.current) return
@@ -80,7 +89,8 @@ export function Review({ lang }: { lang: Lang }) {
     setUndo(null)
   }, [undo])
 
-  useEffect(() => {
+  // Avant l'affichage, sinon une touche pressée aussitôt la réponse visible serait perdue.
+  useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return
       const el = e.target as HTMLElement
@@ -106,6 +116,7 @@ export function Review({ lang }: { lang: Lang }) {
         <div className="actions">
           {due > 0 && <button type="button" className="btn main" onClick={start}>{t.more(due)}</button>}
           <Link className={due > 0 ? 'btn' : 'btn main'} href={`/${lang}/lessons`}>{t.toLessons}</Link>
+          <FreeLink lang={lang} />
           <Link className="btn" href={`/${lang}/read`}>{t.toRead}</Link>
         </div>
       </div>
@@ -119,6 +130,7 @@ export function Review({ lang }: { lang: Lang }) {
         <p>{t.doneBody(session.n, session.ok)}</p>
         <div className="actions">
           {due > 0 && <button type="button" className="btn main" onClick={start}>{t.more(due)}</button>}
+          <FreeLink lang={lang} />
           <Link className="btn" href={`/${lang}/me`}>{ui[lang].practice.seeWords}</Link>
           {undo && <button type="button" className="btn" onClick={back}>{t.undo}</button>}
         </div>
@@ -142,11 +154,12 @@ export function Review({ lang }: { lang: Lang }) {
         {kind === 'm' && <p className="target" lang="tok">{content}</p>}
         {kind === 'w' && <p className="target gloss-target">{gloss(content, lang)}</p>}
         {kind === 's' && <Glyph word={content} className="huge" />}
+        {kind === 'l' && <button type="button" className="play" onClick={() => say(content, true)} aria-label={ui[lang].practice.play}><Glyph word="kalama" /></button>}
         {kind === 't' && <p className="target sentence" lang="tok">{sentence?.tp}</p>}
         {shown && (
           <div className="answer" ref={answerRef} tabIndex={-1}>
             {sentence ? (
-              <><Sitelen text={sentence.tp} className="line" /><p className="gloss">{sentence[lang]}</p>{sentence.note && <p className="hint">{sentence.note[lang]}</p>}</>
+              <><Sitelen text={sentence.tp} className="line" /><p className="gloss">{sentence[lang]} <SayButton tp={sentence.tp} lang={lang} /></p>{sentence.note && <p className="hint">{sentence.note[lang]}</p>}</>
             ) : (
               <>
                 {kind !== 's' && <Glyph word={content} className="huge" />}
