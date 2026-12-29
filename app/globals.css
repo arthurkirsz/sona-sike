@@ -349,3 +349,12 @@ summary { cursor: pointer; font-weight: 800; font-size: 1.15rem; padding: 0.5rem
   @keyframes rise { from { transform: translateY(30%); } }
 }
 @media (prefers-reduced-motion: reduce) { progress::-webkit-progress-value { transition: none; } }
+
+/* Sauvegarde et synchro */
+.sync-code { font-weight: 800; font-size: clamp(1.25rem, 5vw, 1.75rem); line-height: 1.5; letter-spacing: 0.04em; border: var(--stroke) solid; border-radius: 1.5rem; padding: 0.75rem 1.5rem; margin: 1.25rem 0 0.75rem; user-select: all; overflow-wrap: anywhere; }
+.join { display: grid; gap: 1rem; justify-items: start; margin-top: 1rem; }
+.join .field { width: 100%; }
+.grades.two { grid-template-columns: 1fr 1fr; }
+.me-wall { margin-top: 2.5rem; }
+/* Pas d'aide clavier sur un écran tactile. */
+@media (hover: none), (max-width: 40rem) { .keys { display: none; } }

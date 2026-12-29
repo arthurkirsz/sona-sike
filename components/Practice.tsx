@@ -7,6 +7,7 @@ import { say, saySentence } from '../lib/audio'
 import { buildFree, buildLesson, isExact, isRight, reshuffle, type Step } from '../lib/exercises'
 import type { Lang } from '../lib/langs'
 import { finishLesson, getState } from '../lib/store'
+import { useSync } from '../lib/sync'
 import { ui } from '../lib/ui'
 import { Glyph, Sitelen } from './Glyph'
 import { SayButton } from './SayButton'
@@ -17,6 +18,7 @@ type Verdict = { ok: boolean } | null
 export function Practice({ lang, id }: { lang: Lang; id?: string }) {
   const t = ui[lang].practice
   const free = ui[lang].free
+  const synced = useSync().code !== null
   const lesson = id ? lessonById.get(id)! : null
   const [steps, setSteps] = useState<Step[]>([])
   const [at, setAt] = useState(0)
@@ -129,6 +131,7 @@ export function Practice({ lang, id }: { lang: Lang; id?: string }) {
             {next && <Link className="btn main" href={`/${lang}/lessons/${next.id}`}>{t.nextLesson}</Link>}
             <Link className="btn" href={`/${lang}/me`}>{t.seeWords}</Link>
           </div>
+          {!synced && <p className="hint">{ui[lang].sync.nudge} <Link href={`/${lang}/me#sync`}>{ui[lang].sync.title}</Link></p>}
         </div>
       </main>
     )

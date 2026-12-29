@@ -29,7 +29,7 @@ const body: Record<Lang, ReactNode> = {
         <li><A href="https://lipu-sona.pona.la">lipu sona pona</A>, un cours libre et complet, en anglais</li>
       </ul>
       <h2>Tes données</h2>
-      <p>Tout reste dans ton navigateur. Pas de compte, pas de mesure d’audience. Seule la langue de l’interface est retenue dans un cookie, quand tu en changes. L’hébergeur, Vercel, reçoit les données techniques habituelles de toute visite, comme l’adresse IP.</p>
+      <p>Ta progression reste dans ton navigateur, sauf si tu crées un code de synchro. Dans ce cas, une copie est gardée en ligne, rangée sous une empreinte du code : ni ton nom, ni ton adresse, ni le code lui-même n’y figurent. Tu peux la supprimer à tout moment depuis la page Moi. Pas de compte, pas de mesure d’audience. Seule la langue de l’interface est retenue dans un cookie, quand tu en changes. L’hébergeur, Vercel, reçoit les données techniques habituelles de toute visite, comme l’adresse IP.</p>
       <h2>Sources et licences</h2>
       <ul>
         <li>Définitions, étymologies et enregistrements de kala Asi : <A href="https://github.com/lipu-linku/sona">sona Linku</A>, <A href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</A></li>
@@ -58,7 +58,7 @@ const body: Record<Lang, ReactNode> = {
         <li><A href="https://lipu-sona.pona.la">lipu sona pona</A>, a free and thorough course</li>
       </ul>
       <h2>Your data</h2>
-      <p>Everything stays in your browser. No account, no analytics. Only the interface language is kept in a cookie, when you change it. The host, Vercel, receives the usual technical data of any visit, such as the IP address.</p>
+      <p>Your progress stays in your browser, unless you create a sync code. In that case a copy is kept online, filed under a fingerprint of the code: it holds neither your name, nor your address, nor the code itself. You can delete it at any time from the Me page. No account, no analytics. Only the interface language is kept in a cookie, when you change it. The host, Vercel, receives the usual technical data of any visit, such as the IP address.</p>
       <h2>Sources and licences</h2>
       <ul>
         <li>Definitions, etymologies and recordings by kala Asi: <A href="https://github.com/lipu-linku/sona">sona Linku</A>, <A href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</A></li>

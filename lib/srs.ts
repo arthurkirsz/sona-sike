@@ -22,6 +22,8 @@ export type Card = {
   lapses: number
   days: number
   step: number
+  /** Dernière modification, pour départager deux appareils. */
+  m?: number
 }
 export type Cards = Record<string, Card>
 export type { Grade }
@@ -140,6 +142,12 @@ export function queue(cards: Cards, now: number, limit = Infinity): string[] {
     out.push(key)
   }
   return out
+}
+
+/** Entraînement en avance : au hasard parmi les cartes les plus fragiles. */
+export function earlyQueue(cards: Cards, limit: number, rnd: () => number = Math.random): string[] {
+  const weakest = queue(cards, Infinity).sort((a, b) => cards[a]!.stability - cards[b]!.stability).slice(0, limit * 3)
+  return weakest.map((k) => [rnd(), k] as const).sort((a, b) => a[0] - b[0]).slice(0, limit).map(([, k]) => k)
 }
 
 export type Unlocks = { production: boolean; glyphs: boolean; listening: boolean }

@@ -208,6 +208,64 @@ test('on passe une leçon connue, puis on pratique ses phrases', async ({ page }
   await expect(page.locator('[data-step="0"]')).toBeVisible()
 })
 
+test('un entraînement est possible dès la première minute', async ({ page }) => {
+  await page.goto('/fr/review')
+  await expect(page.getByRole('heading', { name: 'Commence ton entraînement' })).toBeVisible()
+  await page.getByRole('button', { name: 'Apprendre 5 nouveaux mots' }).click()
+  const intro = page.getByRole('button', { name: 'Continuer', exact: true })
+  const show = page.getByRole('button', { name: 'Voir la réponse' })
+  let met = 0
+  for (let i = 0; i < 80; i++) {
+    const done = page.getByRole('heading', { name: 'Séance terminée' })
+    await expect(intro.or(show).or(done)).toBeVisible()
+    if (await done.isVisible()) break
+    if (await intro.isVisible()) { met++; await intro.click(); continue }
+    await show.click()
+    await page.getByRole('button', { name: /^Su/ }).click()
+  }
+  expect(met).toBe(5)
+  await page.getByRole('button', { name: 'S’entraîner en avance' }).click()
+  await show.click()
+  await expect(page.getByText('En avance :')).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Difficile/ })).toHaveCount(0)
+})
+
+test('un code retrouve la progression sur un autre appareil', async ({ page, browser }) => {
+  await page.goto('/fr/words/toki')
+  await page.getByRole('button', { name: 'Ajouter à mes révisions' }).click()
+  await page.goto('/fr/me')
+  await page.getByRole('button', { name: 'Créer mon code' }).click()
+  await expect(page.getByText('Sauvegardé en ligne')).toBeVisible()
+  const code = await page.locator('.sync-code').innerText()
+  expect(code.replace(/ /g, '')).toMatch(/^[a-z2-7]{26}$/)
+
+  const other = await (await browser.newContext({ locale: 'fr-FR' })).newPage()
+  const known = (p: Page) => p.locator('.stats div', { hasText: 'mots commencés' }).locator('dd')
+  await other.goto('/fr/words/pona')
+  await other.getByRole('button', { name: 'Ajouter à mes révisions' }).click()
+  await other.goto('/fr/me')
+  await other.getByRole('button', { name: 'J’ai déjà un code' }).click()
+  await other.getByLabel('Ton code').fill('trop court')
+  await other.getByRole('button', { name: 'Retrouver ma progression' }).click()
+  await expect(other.getByText('Ce code est incomplet')).toBeVisible()
+  await other.getByLabel('Ton code').fill('a'.repeat(26))
+  await other.getByRole('button', { name: 'Retrouver ma progression' }).click()
+  await expect(other.getByText('Aucune progression ne correspond')).toBeVisible()
+  await other.getByLabel('Ton code').fill(code.toUpperCase().replace(/ /g, '-'))
+  await other.getByRole('button', { name: 'Retrouver ma progression' }).click()
+  await expect(known(other)).toHaveText('2')
+  await page.reload()
+  await expect(known(page)).toHaveText('2')
+
+  // Un effacement passe aussi d'un appareil à l'autre, sans que l'ancien suivi revienne.
+  other.on('dialog', (d) => d.accept())
+  await other.getByRole('button', { name: 'Effacer ma progression' }).click()
+  await expect(known(other)).toHaveText('0')
+  await expect(async () => { await page.reload(); await expect(known(page)).toHaveText('0', { timeout: 1500 }) }).toPass({ timeout: 15_000 })
+  await other.getByRole('button', { name: 'Supprimer la copie en ligne' }).click()
+  await expect(other.getByText('Copie en ligne supprimée')).toBeVisible()
+})
+
 test('signaler une erreur ouvre un ticket prérempli', async ({ page }) => {
   await page.goto('/fr/words/pona')
   const href = await page.getByRole('link', { name: 'Signaler une erreur' }).getAttribute('href')

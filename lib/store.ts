@@ -1,68 +1,12 @@
 'use client'
 import { useSyncExternalStore } from 'react'
 import { taughtWords } from '../content/glosses'
-import { lessonById, sentenceById, sentenceId } from '../content/lessons'
-import { dayKey, getScheduler, Again, Easy, Good, Hard, kindOf, contentOf, newCard, review, tomorrow, unlockedBy, type Card, type Cards, type Grade } from './srs'
+import { lessonById, lessons, sentenceId } from '../content/lessons'
+import { empty, parse, type Settings, type State } from './state'
+import { dayKey, getScheduler, Again, Easy, Good, Hard, kindOf, LEARN_AHEAD, newCard, review, tomorrow, unlockedBy, type Card, type Cards, type Grade } from './srs'
 
-export type Settings = {
-  session: number
-  retention: number
-  production: boolean
-  glyphs: boolean
-  listening: boolean
-  sentences: boolean
-  sound: boolean
-  theme: 'auto' | 'light' | 'dark'
-}
-export type Day = { n: number; ok: number }
-export type State = {
-  v: 1
-  cards: Cards
-  lessons: Record<string, number>
-  days: Record<string, Day>
-  settings: Settings
-}
-
+export * from './state'
 export const KEY = 'sona-sike'
-const defaults: Settings = { session: 20, retention: 0.9, production: true, glyphs: true, listening: true, sentences: true, sound: true, theme: 'auto' }
-export const empty = (): State => ({ v: 1, cards: {}, lessons: {}, days: {}, settings: { ...defaults } })
-
-const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
-const obj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
-
-function readCard(v: unknown): Card | null {
-  if (!obj(v)) return null
-  const ok = (['state', 'stability', 'stabilityFast', 'difficulty', 'due', 'reps', 'lapses', 'days', 'step'] as const).every((k) => num(v[k]) && (v[k] as number) >= 0)
-  if (!ok || v.due === 0 || v.last === 0 || typeof v.status !== 'string' || !(v.last === null || num(v.last))) return null
-  const { state, status, stability, stabilityFast, difficulty, due, last, reps, lapses, days, step } = v as Card
-  return { state, status, stability, stabilityFast, difficulty, due, last, reps, lapses, days, step }
-}
-const knownCard = (key: string) =>
-  /^[mwsl]:/.test(key) ? taughtWords.includes(contentOf(key)) : key.startsWith('t:') && sentenceById.has(contentOf(key))
-
-/** Lit une sauvegarde ou un fichier importé. Lève une erreur si ce n'en est pas un. */
-export function parse(text: string): State {
-  const raw: unknown = JSON.parse(text)
-  if (!obj(raw) || raw.v !== 1 || !obj(raw.cards) || !obj(raw.lessons)) throw new Error('format')
-  const out = empty()
-  for (const [k, v] of Object.entries(raw.cards)) {
-    const card = readCard(v)
-    if (card && knownCard(k)) out.cards[k] = card
-  }
-  for (const [k, v] of Object.entries(raw.lessons)) if (num(v) && lessonById.has(k)) out.lessons[k] = v
-  if (obj(raw.days)) for (const [k, v] of Object.entries(raw.days)) {
-    if (/^\d{4}-\d\d-\d\d$/.test(k) && obj(v) && num(v.n) && num(v.ok)) out.days[k] = { n: v.n, ok: v.ok }
-  }
-  if (obj(raw.settings)) {
-    const r = raw.settings
-    const s = out.settings
-    if (num(r.session) && r.session >= 5 && r.session <= 200) s.session = r.session
-    if (num(r.retention) && r.retention >= 0.8 && r.retention <= 0.95) s.retention = r.retention
-    for (const k of ['production', 'glyphs', 'listening', 'sentences', 'sound'] as const) if (typeof r[k] === 'boolean') s[k] = r[k]
-    if (r.theme === 'light' || r.theme === 'dark' || r.theme === 'auto') s.theme = r.theme
-  }
-  return out
-}
 
 // État partagé par toute la page, gardé dans localStorage.
 const blank = empty()
@@ -105,7 +49,7 @@ if (typeof window !== 'undefined') {
     }
   })
 }
-const subscribe = (f: () => void) => {
+export const subscribe = (f: () => void) => {
   listeners.add(f)
   return () => void listeners.delete(f)
 }
@@ -117,6 +61,21 @@ export const useSaveFailed = () => useSyncExternalStore(subscribe, () => saveFai
 export const useReady = () => useSyncExternalStore(never, () => true, () => false)
 export const getState = () => load()
 export const replaceState = (s: State) => set(s)
+/** Efface tout. La date part en synchro, pour que les autres appareils effacent aussi. */
+export const reset = (now = Date.now()) => set({ ...empty(), resetAt: now, settings: load().settings })
+
+/** Six lettres propres à ce navigateur, pour compter ses réponses à part. */
+let device = ''
+function deviceId(): string {
+  if (device) return device
+  try { device = localStorage.getItem(`${KEY}-appareil`) ?? '' } catch {}
+  if (!/^[a-z0-9]{6}$/.test(device)) {
+    device = Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => (b % 36).toString(36)).join('')
+    try { localStorage.setItem(`${KEY}-appareil`, device) } catch {}
+  }
+  return device
+}
+const fresh = (due: number, now: number): Card => ({ ...newCard(due), m: now })
 export const setSettings = (patch: Partial<Settings>) => set({ ...load(), settings: { ...load().settings, ...patch } })
 
 const REVIEW_SENTENCES = 3
@@ -133,12 +92,12 @@ export async function finishLesson(id: string, missed: ReadonlySet<string>, now 
     if (cards[key]) continue
     // La leçon compte comme première révision, puis tout le monde repasse demain.
     const first = review(s, key, newCard(now), missed.has(word) ? Hard : grade, now)
-    cards[key] = { ...first, due: tomorrow(now), days: 1 }
+    cards[key] = { ...first, due: tomorrow(now), days: 1, m: now }
   }
   if (before.settings.sentences) {
     for (const x of lesson.sentences.slice(-REVIEW_SENTENCES)) {
       const key = `t:${sentenceId(x.tp)}`
-      cards[key] ??= newCard(tomorrow(now) + 1)
+      cards[key] ??= fresh(tomorrow(now) + 1, now)
     }
   }
   set({ ...before, cards, lessons: { ...before.lessons, [id]: before.lessons[id] ?? now } })
@@ -154,7 +113,9 @@ export async function skipLesson(id: string, now = Date.now()): Promise<() => vo
     const cards = { ...cur.cards }
     for (const k of added) delete cards[k]
     const { [id]: _, ...rest } = cur.lessons
-    set({ ...cur, cards, lessons: before.lessons[id] ? cur.lessons : rest })
+    const at = Math.max(Date.now(), now)
+    const gone = { ...cur.gone, ...Object.fromEntries([...added.map((k) => `c:${k}`), ...(before.lessons[id] ? [] : [`l:${id}`])].map((k) => [k, at])) }
+    set({ ...cur, cards, gone, lessons: before.lessons[id] ? cur.lessons : rest })
   }
 }
 
@@ -162,8 +123,21 @@ export async function skipLesson(id: string, now = Date.now()): Promise<() => vo
 export function addWord(word: string, now = Date.now()) {
   const s = load()
   if (s.cards[`m:${word}`] || !taughtWords.includes(word)) return
-  set({ ...s, cards: { ...s.cards, [`m:${word}`]: newCard(now) } })
+  set({ ...s, cards: { ...s.cards, [`m:${word}`]: fresh(now, now) } })
 }
+
+/** Mots pas encore commencés, dans l'ordre des leçons. */
+export const wordsLeft = (s: State) => lessons.flatMap((l) => l.words).filter((w) => !s.cards[`m:${w}`])
+/** Fait entrer les prochains mots dans l'entraînement, à voir tout de suite. */
+export function learnNew(count: number, now = Date.now()) {
+  const s = load()
+  // Une milliseconde d'écart garde l'ordre des leçons.
+  const cards = Object.fromEntries(wordsLeft(s).slice(0, count).map((w, i, all) => [`m:${w}`, fresh(now - all.length + i, now)]))
+  set({ ...s, cards: { ...s.cards, ...cards } })
+}
+
+/** Carte vue avant sa date : une réussite ne prouve rien et ne change pas son rythme. */
+export const isEarly = (card: Card, now: number) => card.due > now + LEARN_AHEAD
 
 /** Note une carte. Renvoie une fonction qui annule. */
 export async function answer(key: string, grade: Grade, now = Date.now()): Promise<() => void> {
@@ -171,20 +145,22 @@ export async function answer(key: string, grade: Grade, now = Date.now()): Promi
   const before = load()
   const card = before.cards[key]
   if (!card) return () => {}
-  const after = review(s, key, card, grade, now)
+  const kept = grade !== Again && isEarly(card, now)
+  const after = kept ? card : { ...review(s, key, card, grade, now), m: now }
   const cards = { ...before.cards, [key]: after }
-  const opened = grade === Again ? null : unlockedBy(key, after, cards, before.settings)
-  if (opened) cards[opened] = newCard(tomorrow(now))
-  const day = dayKey(now)
+  const opened = grade === Again || kept ? null : unlockedBy(key, after, cards, before.settings)
+  if (opened) cards[opened] = fresh(tomorrow(now), now)
+  const day = `${dayKey(now)}/${deviceId()}`
   const d = before.days[day] ?? { n: 0, ok: 0 }
-  set({ ...before, cards, days: { ...before.days, [day]: { n: d.n + 1, ok: d.ok + (grade === Again ? 0 : 1) } } })
+  set({ ...before, cards, days: { ...before.days, [day]: { n: d.n + 1, ok: d.ok + (grade === Again ? 0 : 1), m: now } } })
   return () => {
     // On ne défait que cette réponse, pas ce qui a pu changer entre-temps.
     const cur = load()
-    const back = { ...cur.cards, [key]: card }
+    const at = Math.max(Date.now(), now + 1)
+    const back = { ...cur.cards, [key]: kept ? card : { ...card, m: at } }
     if (opened) delete back[opened]
     const t = cur.days[day] ?? { n: 1, ok: 0 }
-    set({ ...cur, cards: back, days: { ...cur.days, [day]: { n: Math.max(0, t.n - 1), ok: Math.max(0, t.ok - (grade === Again ? 0 : 1)) } } })
+    set({ ...cur, cards: back, gone: opened ? { ...cur.gone, [`c:${opened}`]: at } : cur.gone, days: { ...cur.days, [day]: { n: Math.max(0, t.n - 1), ok: Math.max(0, t.ok - (grade === Again ? 0 : 1)), m: at } } })
   }
 }
 

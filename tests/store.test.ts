@@ -1,11 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { Again, Good, tomorrow } from '../lib/srs'
+import { Again, Good, tomorrow, type Cards } from '../lib/srs'
 import { lessons } from '../content/lessons'
 
 const T0 = new Date(2026, 0, 5, 12).getTime()
 const mem = new Map<string, string>()
 vi.stubGlobal('localStorage', { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, v) })
 
+const bare = (cards: Cards) => Object.fromEntries(Object.entries(cards).map(([k, { m: _, ...c }]) => [k, c]))
 let store: typeof import('../lib/store')
 beforeEach(async () => {
   mem.clear()
@@ -36,14 +37,14 @@ describe('progression', () => {
     const undo = await store.answer('m:mi', Good, tomorrow(T0))
     expect(store.getState().cards['w:mi']).toBeDefined()
     undo()
-    expect(store.getState().cards).toEqual(before)
-    expect(Object.values(store.getState().days)[0]).toEqual({ n: 0, ok: 0 })
+    expect(bare(store.getState().cards)).toEqual(bare(before))
+    expect(Object.values(store.getState().days)[0]).toMatchObject({ n: 0, ok: 0 })
   })
   it('compte les réussites et les oublis', async () => {
     await store.finishLesson('mi-en-sina', new Set(), T0)
     await store.answer('m:mi', Good, tomorrow(T0))
     await store.answer('m:sina', Again, tomorrow(T0))
-    expect(Object.values(store.getState().days)[0]).toEqual({ n: 2, ok: 1 })
+    expect(Object.values(store.getState().days)[0]).toMatchObject({ n: 2, ok: 1 })
   })
 })
 
@@ -65,7 +66,8 @@ describe('sauvegarde', () => {
     expect(store.getState().lessons['mi-en-sina']).toBe(T0)
     expect(store.getState().cards['m:pona']!.due).toBe(tomorrow(T0))
     undo()
-    expect(store.getState()).toEqual(before)
+    expect(store.getState().cards).toEqual(before.cards)
+    expect(store.getState().lessons).toEqual(before.lessons)
   })
   it('garde les cartes d’écoute et active ce réglage pour les anciennes sauvegardes', () => {
     store.addWord('mi', T0)
@@ -74,6 +76,23 @@ describe('sauvegarde', () => {
     const back = store.parse(JSON.stringify({ ...s, cards: { ...s.cards, 'l:mi': s.cards['m:mi'] }, settings: old }))
     expect(back.cards['l:mi']).toBeDefined()
     expect(back.settings.listening).toBe(true)
+  })
+  it('apprend de nouveaux mots tout de suite, dans l’ordre des leçons', () => {
+    store.addWord('sina', T0)
+    store.learnNew(5, T0)
+    const cards = store.getState().cards
+    expect(Object.keys(cards)).toHaveLength(6)
+    expect(cards['m:mi']!.due).toBeLessThan(T0)
+    store.learnNew(500, T0)
+    expect(store.wordsLeft(store.getState())).toEqual([])
+  })
+  it('en avance, une réussite ne change rien et un oubli compte', async () => {
+    await store.finishLesson('mi-en-sina', new Set(), T0)
+    const before = store.getState().cards
+    await store.answer('m:mi', Good, T0 + 1000)
+    expect(store.getState().cards).toEqual(before)
+    await store.answer('m:mi', Again, T0 + 2000)
+    expect(store.getState().cards['m:mi']!.due).toBeLessThan(T0 + 3_600_000)
   })
   it('met de côté une sauvegarde illisible au lieu de l’écraser', () => {
     mem.set(store.KEY, '{cassé')

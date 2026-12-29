@@ -13,12 +13,13 @@ export function HomeActions({ lang }: { lang: Lang }) {
   const state = useStore()
   const now = useNow()
   const due = ready ? queue(activeCards(state), now).length : 0
-  const started = ready && Object.keys(state.lessons).length > 0
+  const started = ready && Object.keys(state.cards).length > 0
   const next = lessons.find((l) => !state.lessons[l.id])
   return (
     <div className="actions">
       {due > 0 && <Link className="btn main" href={`/${lang}/review`}>{t.due(due)}</Link>}
       {next && <Link className={due > 0 ? 'btn' : 'btn main'} href={`/${lang}/lessons/${next.id}`}>{started ? t.next : t.start}</Link>}
+      {started && due === 0 && <Link className="btn" href={`/${lang}/review`}>{t.train}</Link>}
     </div>
   )
 }

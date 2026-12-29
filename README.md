@@ -11,6 +11,7 @@
 ## What it does
 
 - **22 lessons** that teach every common word and the whole core grammar. A sentence never uses a word you haven't met, and a test enforces it.
+- **Training at any time**: learn five new words on the spot, review what is due, or train ahead without disturbing the schedule.
 - **Spaced repetition** with [FSRS-7](https://github.com/open-spaced-repetition/ts-fsrs). Each word starts as toki pona to meaning, then opens the reverse card, then its sitelen pona sign.
 - **Listening**: hear any sentence word by word, take dictation, and review words by ear.
 - **Free sentence practice** once the day's reviews are done. If you already know a lesson, skip it and its words go straight to review.
@@ -18,7 +19,7 @@
 - **A dictionary** of 138 words with recordings, sentences and definitions in 35 languages, from [Linku](https://linku.la).
 - **Six original stories** you can read word by word, in Latin letters or sitelen pona.
 - **Your name in toki pona**, written in a cartouche you can download.
-- **Private by design**: progress stays in your browser. Export it to back it up or change device.
+- **Backup and sync with a single code**, no account. Progress stays in your browser unless you create one.
 
 ## Run it
 
@@ -39,6 +40,7 @@ pnpm dev
 
 - `content/`: lessons, stories, short glosses and glyph hints
 - `lib/`: spaced repetition, storage, exercises, name adaptation, sitelen pona conversion
+- `app/api/sync/`: the only server code. It merges progress in a private Vercel Blob store, or in memory when run locally
 - `data/`: generated from Linku, not edited by hand
 - `public/sw.js`: offline support. New lesson or story ids must be added there, and a test checks it
 

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { Shell } from '../../components/Shell'
+import { Sync } from '../../components/Backup'
 import { Offline } from '../../components/Offline'
 import { isLang, langs } from '../../lib/langs'
 import { SITE, ui } from '../../lib/ui'
@@ -44,6 +45,7 @@ export default async function Layout({ params, children }: Props) {
       <body>
         <Shell lang={lang}>{children}</Shell>
         <Offline lang={lang} />
+        <Sync />
       </body>
     </html>
   )
